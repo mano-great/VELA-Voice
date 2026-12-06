@@ -1,0 +1,51 @@
+// Wire-compatible subset of the public NVIDIA Riva ASR protobuf interface.
+syntax = "proto3";
+package nvidia.riva.asr;
+option csharp_namespace = "VelaVoice.Riva";
+
+service RivaSpeechRecognition {
+  rpc StreamingRecognize(stream StreamingRecognizeRequest) returns (stream StreamingRecognizeResponse);
+  rpc Recognize(RecognizeRequest) returns (RecognizeResponse);
+}
+message RecognitionConfig {
+  int32 encoding = 1;
+  int32 sample_rate_hertz = 2;
+  string language_code = 3;
+  int32 max_alternatives = 4;
+  int32 audio_channel_count = 7;
+  bool enable_word_time_offsets = 8;
+  bool enable_automatic_punctuation = 11;
+}
+message StreamingRecognitionConfig {
+  RecognitionConfig config = 1;
+  bool interim_results = 2;
+}
+message StreamingRecognizeRequest {
+  oneof request {
+    StreamingRecognitionConfig streaming_config = 1;
+    bytes audio_content = 2;
+  }
+}
+message WordInfo {
+  int32 start_time = 1;
+  int32 end_time = 2;
+  string word = 3;
+  string language_code = 6;
+}
+message Alternative {
+  string transcript = 1;
+  repeated WordInfo words = 3;
+  repeated string language_code = 4;
+}
+message StreamingRecognitionResult {
+  repeated Alternative alternatives = 1;
+  bool is_final = 2;
+  float audio_processed = 6;
+}
+message StreamingRecognizeResponse { repeated StreamingRecognitionResult results = 1; }
+message RecognizeRequest { RecognitionConfig config = 1; bytes audio = 2; }
+message RecognizeResult {
+  repeated Alternative alternatives = 1;
+  float audio_processed = 3;
+}
+message RecognizeResponse { repeated RecognizeResult results = 1; }

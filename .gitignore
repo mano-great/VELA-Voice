@@ -1,0 +1,27 @@
+# .NET and Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Release output and downloaded speech dependencies
+release/
+release-cache/
+speech/
+*.zip
+*.bin
+
+# Credentials and local conversation data
+.env
+.env.*
+*.key
+Conversations/
+conversation.json
+conversation.json.next
+history.json
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
